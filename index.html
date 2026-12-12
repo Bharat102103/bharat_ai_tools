@@ -1,1 +1,356 @@
-https://chatgpt.com/share/6b1c4809-16ac-83ec-9b6a-66f61394d0a7
+https://chatgpt.com/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat AI Tools</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#080d1a;
+color:white;
+}
+header{
+padding:22px 7%;
+background:#101a32;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #263451;
+}
+.logo{font-size:23px;font-weight:bold;color:#60a5fa}
+nav a{
+color:white;text-decoration:none;
+margin-left:15px;font-size:14px;
+}
+.hero{
+text-align:center;padding:75px 20px 55px;
+background:linear-gradient(135deg,#101a32,#172554,#111827);
+}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#cbd5e1;line-height:1.7}
+.search{
+margin:25px auto;max-width:450px;
+}
+.search input{
+width:100%;padding:15px;border-radius:12px;
+border:1px solid #334155;background:#0f172a;
+color:white;font-size:16px;outline:none;
+}
+.section{padding:40px 7%}
+.section h2{margin-bottom:25px;font-size:25px}
+.tools{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.card{
+background:#111c33;
+padding:23px;border-radius:16px;
+border:1px solid #263653;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:#60a5fa;
+}
+.card .emoji{font-size:30px}
+.card h3{margin:15px 0 9px}
+.card p{color:#94a3b8;font-size:14px;line-height:1.5}
+.card button,.action{
+margin-top:18px;padding:11px 18px;
+background:#2563eb;color:white;
+border:0;border-radius:9px;
+cursor:pointer;font-weight:bold;
+}
+.card button:hover,.action:hover{background:#1d4ed8}
+#workspace{
+display:none;
+padding:30px 7%;
+background:#101a32;
+}
+#workspace h2{margin-bottom:15px}
+textarea,input{
+width:100%;padding:14px;margin:10px 0;
+background:#080d1a;color:white;
+border:1px solid #334155;border-radius:10px;
+font-size:15px;
+}
+textarea{min-height:120px;resize:vertical}
+.output{
+background:#080d1a;border:1px solid #334155;
+padding:16px;border-radius:10px;
+margin-top:15px;white-space:pre-wrap;
+overflow-wrap:anywhere;line-height:1.6;
+}
+.back{background:#475569;margin-bottom:15px}
+footer{
+text-align:center;padding:30px;
+color:#94a3b8;background:#101a32;
+margin-top:30px;
+}
+@media(max-width:600px){
+.hero h1{font-size:30px}
+header{padding:18px 5%}
+nav a{margin-left:7px;font-size:12px}
+.section{padding:30px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BHARAT AI</div>
+<nav>
+<a href="#">Home</a>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Welcome to <span>Bharat AI Tools</span></h1>
+<p>Your Smart AI Toolkit. Create, Write and Explore.<br>
+10 Free Tools in One Place.</p>
+<div class="search">
+<input id="search" placeholder="Search AI tools..." oninput="filterTools()">
+</div>
+</section>
+
+<section class="section" id="tools">
+<h2>Explore Our AI Tools ⚡</h2>
+<div class="tools" id="toolList">
+
+<div class="card" data-name="prompt generator">
+<div class="emoji">🤖</div>
+<h3>AI Prompt Generator</h3>
+<p>Create useful prompts for AI tools.</p>
+<button onclick="openTool('prompt')">Use Tool</button>
+</div>
+
+<div class="card" data-name="caption generator">
+<div class="emoji">📸</div>
+<h3>Caption Generator</h3>
+<p>Create social media captions.</p>
+<button onclick="openTool('caption')">Use Tool</button>
+</div>
+
+<div class="card" data-name="bio generator">
+<div class="emoji">👤</div>
+<h3>Bio Generator</h3>
+<p>Create a personal profile bio.</p>
+<button onclick="openTool('bio')">Use Tool</button>
+</div>
+
+<div class="card" data-name="email writer">
+<div class="emoji">✉️</div>
+<h3>Email Writer</h3>
+<p>Generate a professional email draft.</p>
+<button onclick="openTool('email')">Use Tool</button>
+</div>
+
+<div class="card" data-name="hashtag generator">
+<div class="emoji">#️⃣</div>
+<h3>Hashtag Generator</h3>
+<p>Generate hashtags for your topic.</p>
+<button onclick="openTool('hashtag')">Use Tool</button>
+</div>
+
+<div class="card" data-name="idea generator">
+<div class="emoji">💡</div>
+<h3>Idea Generator</h3>
+<p>Get creative content ideas.</p>
+<button onclick="openTool('idea')">Use Tool</button>
+</div>
+
+<div class="card" data-name="word counter">
+<div class="emoji">📝</div>
+<h3>Word Counter</h3>
+<p>Count words and characters.</p>
+<button onclick="openTool('words')">Use Tool</button>
+</div>
+
+<div class="card" data-name="case converter">
+<div class="emoji">🔠</div>
+<h3>Case Converter</h3>
+<p>Convert text into different cases.</p>
+<button onclick="openTool('case')">Use Tool</button>
+</div>
+
+<div class="card" data-name="text cleaner">
+<div class="emoji">🧹</div>
+<h3>Text Cleaner</h3>
+<p>Remove extra spaces from text.</p>
+<button onclick="openTool('clean')">Use Tool</button>
+</div>
+
+<div class="card" data-name="paragraph generator">
+<div class="emoji">📚</div>
+<h3>Paragraph Generator</h3>
+<p>Create a simple paragraph draft.</p>
+<button onclick="openTool('paragraph')">Use Tool</button>
+</div>
+
+</div>
+</section>
+
+<section id="workspace">
+<button class="action back" onclick="closeTool()">← Back to Tools</button>
+<h2 id="toolTitle">AI Tool</h2>
+<p id="toolDescription">Enter your details below.</p>
+<textarea id="userInput" placeholder="Enter your topic or text..."></textarea>
+<button class="action" onclick="runTool()">Generate</button>
+<div class="output" id="result">Your result will appear here.</div>
+<button class="action" onclick="copyResult()">Copy Result</button>
+</section>
+
+<section class="section" id="about">
+<h2>About Bharat AI Tools</h2>
+<p style="color:#94a3b8;line-height:1.8">
+Bharat AI Tools is a simple online toolkit designed
+to make writing and everyday text tasks easier.
+Our goal is to make useful digital tools accessible to everyone.
+</p>
+</section>
+
+<footer>
+<h3 class="logo">BHARAT AI TOOLS</h3>
+<p style="margin-top:12px">Made with ❤️ by Bharat</p>
+<p style="margin-top:8px;font-size:13px">© 2026 Bharat AI Tools. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentTool="";
+
+const titles={
+prompt:"AI Prompt Generator",
+caption:"Caption Generator",
+bio:"Bio Generator",
+email:"Email Writer",
+hashtag:"Hashtag Generator",
+idea:"Idea Generator",
+words:"Word Counter",
+case:"Case Converter",
+clean:"Text Cleaner",
+paragraph:"Paragraph Generator"
+};
+
+const descriptions={
+prompt:"Enter your topic to create an AI prompt.",
+caption:"Enter your post topic.",
+bio:"Enter your interests or profession.",
+email:"Enter the purpose of your email.",
+hashtag:"Enter your content topic.",
+idea:"Enter your niche or topic.",
+words:"Enter your text to count words.",
+case:"Enter text to convert its case.",
+clean:"Enter text to remove extra spaces.",
+paragraph:"Enter a topic for a paragraph."
+};
+
+function openTool(tool){
+currentTool=tool;
+document.getElementById("workspace").style.display="block";
+document.getElementById("toolTitle").innerText=titles[tool];
+document.getElementById("toolDescription").innerText=descriptions[tool];
+document.getElementById("userInput").value="";
+document.getElementById("result").innerText="Your result will appear here.";
+document.getElementById("workspace").scrollIntoView({behavior:"smooth"});
+}
+
+function closeTool(){
+document.getElementById("workspace").style.display="none";
+document.getElementById("tools").scrollIntoView({behavior:"smooth"});
+}
+
+function runTool(){
+let text=document.getElementById("userInput").value.trim();
+let result="";
+
+if(!text){
+alert("Please enter some text first!");
+return;
+}
+
+switch(currentTool){
+
+case "prompt":
+result="Act as an expert in "+text+
+". Provide a clear, detailed, step-by-step explanation with practical examples and useful tips.";
+break;
+
+case "caption":
+result="✨ "+text+
+"\n\nCreating moments, sharing stories and making every moment count! ✨";
+break;
+
+case "bio":
+result="Hello! 👋\n"+
+text+"\nAlways learning, growing and creating new opportunities. 🚀";
+break;
+
+case "email":
+result="Subject: "+text+
+"\n\nDear Sir/Madam,\n\nI hope you are doing well.\n\nI am writing regarding "+text+
+". I would appreciate your response.\n\nThank you.\nBest regards";
+break;
+
+case "hashtag":
+let words=text.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(Boolean);
+result=[...new Set(words)].map(w=>"#"+w).join(" ")+" #trending #explore #creative #india";
+break;
+
+case "idea":
+result="Creative ideas for "+text+":\n\n1. Beginner's guide\n2. Top 5 tips\n3. Common mistakes\n4. Step-by-step tutorial\n5. Facts and interesting information\n6. Frequently asked questions\n7. Your personal experience";
+break;
+
+case "words":
+let count=text.split(/\s+/).filter(Boolean).length;
+result="Words: "+count+
+"\nCharacters: "+text.length+
+"\nCharacters (without spaces): "+text.replace(/\s/g,"").length;
+break;
+
+case "case":
+result="UPPERCASE:\n"+text.toUpperCase()+
+"\n\nlowercase:\n"+text.toLowerCase()+
+"\n\nTitle Case:\n"+text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+break;
+
+case "clean":
+result=text.replace(/\s+/g," ").trim();
+break;
+
+case "paragraph":
+result="Introduction to "+text+
+"\n\n"+text+" is an interesting topic. Understanding its basic concepts can help us learn more about it. By exploring its important features and practical applications, we can develop better knowledge and understanding of this subject.";
+break;
+}
+
+document.getElementById("result").innerText=result;
+}
+
+function copyResult(){
+let result=document.getElementById("result").innerText;
+if(!result || result==="Your result will appear here.")return;
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(result).then(()=>alert("Copied successfully!")).catch(()=>alert("Please select and copy the result."));
+}else{
+alert("Please select and copy the result manually.");
+}
+}
+
+function filterTools(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.dataset.name.includes(value)?"block":"none";
+});
+}
+</script>
+
+</body>
+</html>
+share/6b1c4809-16ac-83ec-9b6a-66f61394d0a7
